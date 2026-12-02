@@ -2238,6 +2238,15 @@ a,.btn,.st-cta{position:relative}
   .phones-grid:has(> div:nth-child(2):last-child){gap:clamp(14px,4vw,28px)!important}
   .phones-grid:has(> div:nth-child(2):last-child) .fig img{height:clamp(210px,40vh,320px)!important;width:auto!important}
 }
+
+/* ================= v31 · 演示动画内嵌播放 ================= */
+.blk .ac.vid{background:#0d0d12}
+.blk .ac.vid .ac-video{display:block;width:100%;height:auto;background:#0d0d12;border-radius:inherit}
+.blk .ac.vid:not(.playing) .ac-video{cursor:pointer}
+.blk .ac.vid .ac-play{appearance:none;-webkit-appearance:none;border:0;cursor:pointer}
+.blk .ac.vid:hover .ac-play{transform:translate(-50%,-50%) scale(1.04)}
+.blk .ac.vid.playing .ac-play{display:none!important}
+@media(max-width:700px){.blk .ac.vid .ac-play{padding:11px 18px;font-size:14px;gap:8px}}
 </style>
 
 
@@ -2861,10 +2870,19 @@ BLK.anim = function(p,s,i){
         + '<p class="muted" style="margin:0;font-size:var(--fs-small)">' + esc(x.d) + '</p></div>';
     }).join('') + '</div>';
   }
+  var media;
+  if (s.video){
+    media = '<div class="ac vid rise">'
+      + '<video class="ac-video" preload="none" playsinline controls poster="img/' + s.cover + '" width="' + (s.w||1600) + '" height="' + (s.h||900) + '">'
+      + '<source src="videos/' + s.video + '" type="video/mp4"></video>'
+      + '<button class="apl ac-play" type="button"><i>▶</i>' + esc(s.btn||'观看演示动画') + '</button></div>';
+  } else {
+    media = '<a class="ac rise" href="' + (s.url||'#') + '" target="_blank" rel="noopener">'
+      + '<img loading="lazy" src="img/' + s.cover + '" width="' + (s.w||1600) + '" height="' + (s.h||900) + '" alt="">'
+      + '<span class="apl"><i>▶</i>' + esc(s.btn||'观看演示动画') + '</span></a>';
+  }
   return '<section class="blk" id="s' + i + '"><div class="wrap">' + bhead(s)
-    + '<a class="ac rise" href="' + (s.url||'#') + '" target="_blank" rel="noopener">'
-    + '<img loading="lazy" src="img/' + s.cover + '" width="' + (s.w||1600) + '" height="' + (s.h||900) + '" alt="">'
-    + '<span class="apl"><i>▶</i>' + esc(s.btn||'观看演示动画') + '</span></a>'
+    + media
     + notes + '</div></section>';
 };
 BLK.montage = function(p,s,i){
@@ -3135,7 +3153,7 @@ function internCard(){
     +'<div><span class="ic-tag"><i></i>'+esc(it.en||'INTERNSHIP OUTPUT')+'</span>'
     +'<h2>'+esc(it.cn||'实习产出')+'</h2>'
     +'<p>'+esc(it.lead||'')+'</p></div>'
-    +'<div class="ic-side"><img loading="lazy" class="ic-logo" src="img/ip-logo-mark.webp" width="1600" height="918" alt="Cheerdots">'
+    +'<div class="ic-side"><img class="ic-logo" src="img/ip-logo-mark.webp" width="1600" height="918" alt="Cheerdots">'
     +'<span class="ic-go">查看产出 <span>→</span></span></div></a></section>';
 }
 function internshipView(){
@@ -3262,7 +3280,7 @@ BLK.motion = function(p,s,i){
     var media;
     if(o.kind==='fade' && imgs.length>1){
       media = '<div class="mo-duo">'+imgs.map(function(im,k){
-        return '<img loading="lazy" class="mo-f'+k+'" src="img/'+im.src+'" width="'+(im.w||'')+'" height="'+(im.h||'')+'" alt="" decoding="async">';
+        return '<img class="mo-f'+k+'" src="img/'+im.src+'" width="'+(im.w||'')+'" height="'+(im.h||'')+'" alt="" decoding="async">';
       }).join('')+'</div>';
     } else {
       var im0 = imgs[0]||{};
@@ -3547,7 +3565,7 @@ BLK.detail = function(p,s,i){
     return '<li><b>'+String(k+1).padStart(2,'0')+'</b><span><strong>'+esc(x.t)+'</strong>　'+esc(x.d)+'</span></li>';
   }).join('');
   var chips=(s.chips||[]).map(function(c){ return '<span>'+esc(c)+'</span>'; }).join('');
-  var prod = s.prod ? '<img loading="lazy" class="dh-prod" src="img/'+s.prod.src+'" alt="" style="transform-origin:'+(s.prod.ox||50)+'% '+(s.prod.oy||50)+'%">' : '';
+  var prod = s.prod ? '<img class="dh-prod" src="img/'+s.prod.src+'" alt="" style="transform-origin:'+(s.prod.ox||50)+'% '+(s.prod.oy||50)+'%">' : '';
   var hero='<div class="detail-hero"><div class="wrap"><div class="dh-info">'
     +'<div class="dh-tag"><i></i>'+esc(s.tag||'PRODUCT DETAIL PAGE')+'</div>'
     +'<h2 class="dh-title">'+esc(s.title||'')+'</h2>'
@@ -3624,7 +3642,7 @@ BLK.detail = function(p,s,i){
   var chips=(s.chips||[]).map(function(c){ return '<span>'+esc(c)+'</span>'; }).join('');
   var baseFig=fig(s.heroImg);
   if(s.prod && baseFig){
-    var ov='<img loading="lazy" class="dh-prod" src="img/'+s.prod.src+'" alt="" data-ox="'+(s.prod.ox||50)+'" data-oy="'+(s.prod.oy||50)+'">';
+    var ov='<img class="dh-prod" src="img/'+s.prod.src+'" alt="" data-ox="'+(s.prod.ox||50)+'" data-oy="'+(s.prod.oy||50)+'">';
     baseFig=baseFig.replace('</figure>', ov+'</figure>');
   }
   var hero='<div class="detail-hero"><div class="wrap"><div class="dh-info">'
@@ -3720,7 +3738,7 @@ window.__v23place=placeProds;
     var chips=(s.chips||[]).map(function(c){ return '<span>'+esc(c)+'</span>'; }).join('');
     var baseFig=fig(s.heroImg);
     if(s.prod && baseFig){
-      var ov='<img loading="lazy" class="dh-prod" src="img/'+s.prod.src+'" alt="" data-ox="'+(s.prod.ox||50)+'" data-oy="'+(s.prod.oy||50)+'" data-bbox="'+(s.prod.bbox||'')+'">';
+      var ov='<img class="dh-prod" src="img/'+s.prod.src+'" alt="" data-ox="'+(s.prod.ox||50)+'" data-oy="'+(s.prod.oy||50)+'" data-bbox="'+(s.prod.bbox||'')+'">';
       baseFig=baseFig.replace('</figure>', ov+'</figure>');
     }
     var hero='<div class="detail-hero"><div class="wrap"><div class="dh-info">'
@@ -3947,6 +3965,35 @@ internshipView = function(){
     setTimeout(function(){ initCursor(); syncAll(); parallax(); },400);
     setTimeout(function(){ syncAll(); },1400);
   })();
+})();
+
+/* ================= v31 · 演示动画点击播放 ================= */
+(function(){
+  function open(w){
+    var v=w.querySelector('video'), b=w.querySelector('.ac-play');
+    if(!v) return;
+    w.classList.add('playing');
+    if(b) b.style.display='none';
+    if(v.paused){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest) return;
+    var b=t.closest('.ac-play');
+    if(!b) return;
+    var w=b.closest('.ac.vid');
+    if(!w) return;
+    e.preventDefault();
+    open(w);
+  },true);
+  document.addEventListener('play',function(e){
+    var v=e.target;
+    if(!v||v.tagName!=='VIDEO') return;
+    var w=v.closest?v.closest('.ac.vid'):null;
+    if(!w) return;
+    w.classList.add('playing');
+    var b=w.querySelector('.ac-play'); if(b) b.style.display='none';
+  },true);
 })();
 </script>
 </body>
