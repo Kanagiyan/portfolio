@@ -2309,12 +2309,12 @@ let LOGO_CACHE = null;
 async function loadLogo(){ LOGO_CACHE = window.LOGO_SVG || ''; return LOGO_CACHE; }
 function logoSvg(src){
   try { var _sv = window.LOGO_SVG || LOGO_CACHE; if (_sv) return _sv; } catch (e) {}
-  return '<img class="logo-draw logo-img" src="img/logo-hd.webp" alt="HD DESIGN" decoding="async">';
+  return '<img loading="lazy" class="logo-draw logo-img" src="img/logo-hd.webp" alt="HD DESIGN" decoding="async">';
 }
 
 
 /* ---------- 图 ---------- */
-const fig = (o,cls='') => o ? `<figure class="fig ${cls}"><img src="img/${o.src}" width="${o.w||''}" height="${o.h||''}" alt="" decoding="async"></figure>` : '';
+const fig = (o,cls='') => o ? `<figure class="fig ${cls}"><img loading="lazy" src="img/${o.src}" width="${o.w||''}" height="${o.h||''}" alt="" decoding="async"></figure>` : '';
 let gal = [], gi = 0;
 function bindFigs(root){
   $$('.fig img', root).forEach(im=>{
@@ -2434,10 +2434,10 @@ function hero(){
   return `<section class="cover">
     
     <div class="stage">
-      <div class="plinth"><img src="img/plinth.webp" alt=""></div>
+      <div class="plinth"><img loading="lazy" src="img/plinth.webp" alt=""></div>
       <h1 id="word">PORTFOLIO</h1>
-      <div class="plinth-cut"><img src="img/plinth-cut.webp" alt=""></div>
-      <div class="script"><img src="img/script.png" alt="Personal Design"></div>
+      <div class="plinth-cut"><img loading="lazy" src="img/plinth-cut.webp" alt=""></div>
+      <div class="script"><img loading="lazy" src="img/script.png" alt="Personal Design"></div>
       <div class="logowrap" id="logo-hero"></div>
       <div class="corner tl"><b>2024-2026</b><small>PORTFOLIO</small></div>
       <div class="corner tr"><b>DESIGN PORTFOLIO</b><small>设计 · 作品集</small></div>
@@ -2454,7 +2454,7 @@ function hero(){
 function aboutStrip(){
   const a = D.about;
   return `<section class="wrap sec about-strip">
-    <div class="portrait rise"><img src="img/${a.portrait.src}" alt="${esc(a.cn)}"></div>
+    <div class="portrait rise"><img loading="lazy" src="img/${a.portrait.src}" alt="${esc(a.cn)}"></div>
     <div>
       <h2 class="rise">ABOUT ME</h2>
       <div class="cn rise">${esc(a.cn)} · ${esc((a.info.find(r=>r[0]==='教育背景')||['',''])[1])}</div>
@@ -2477,7 +2477,7 @@ function projectList(){
         <div class="pc">${esc(p.cn)}<em>${esc(p.sub)}</em></div>
         <div class="ptags">${(p.tags||[]).map(t=>`<i>${esc(t)}</i>`).join('')}</div>
       </div>
-      <div class="pthumb"><img src="img/${p.thumb}" alt="" decoding="async"></div>
+      <div class="pthumb"><img loading="lazy" src="img/${p.thumb}" alt="" decoding="async"></div>
     </a>`).join('');
   return `<section class="wrap sec" id="works">
     <div class="list-head">
@@ -2516,7 +2516,7 @@ const BLK = {
           <div class="chips">${(p.tags||[]).map(t=>`<i>${esc(t)}</i>`).join('')}</div>
           <p class="c2-lead">${esc(s.lead||'')}</p>
         </div>
-        <div class="c2-r"><figure>${h.src?`<img src="img/${h.src}" width="${h.w||''}" height="${h.h||''}" alt="">`:''}</figure></div>
+        <div class="c2-r"><figure>${h.src?`<img loading="lazy" src="img/${h.src}" width="${h.w||''}" height="${h.h||''}" alt="">`:''}</figure></div>
       </div>
     </div></section>`;
   },
@@ -2660,7 +2660,7 @@ const BLK = {
       ${bhead(s)}
       <div class="films">
         ${(s.films||[]).map((f,k)=>`<div class="f rise">
-          <div class="fthumb"><img src="img/${f.img}" width="${f.w||768}" height="${f.h||432}" alt=""></div>
+          <div class="fthumb"><img loading="lazy" src="img/${f.img}" width="${f.w||768}" height="${f.h||432}" alt=""></div>
           <div class="fmeta">
             <div class="n">${String(k+1).padStart(2,'0')}</div>
             <h3>${esc(f.t)}</h3>
@@ -2705,9 +2705,9 @@ function aboutView(){
       <p class="intro rise">${esc(a.intro)}</p>
       <dl class="facts">${a.facts.map(([k,v])=>`<div class="f rise">${k?`<dt>${esc(k)}</dt>`:''}<dd>${esc(v)}</dd></div>`).join('')}</dl>
       <div class="eyebrow rise" style="margin-top:clamp(30px,4vh,48px)">TOOLS &amp; SOFTWARE</div>
-      <ul class="skills">${a.skills.map(([n,s])=>`<li class="glass rise"><img src="img/${s}" alt="">${esc(n)}</li>`).join('')}</ul>
+      <ul class="skills">${a.skills.map(([n,s])=>`<li class="glass rise"><img loading="lazy" src="img/${s}" alt="">${esc(n)}</li>`).join('')}</ul>
     </div>
-    <div class="portrait rise"><img src="img/${a.portrait.src}" alt="黄淋秋"></div>
+    <div class="portrait rise"><img loading="lazy" src="img/${a.portrait.src}" alt="黄淋秋"></div>
   </section>${footer()}`;
 }
 function contactView(){
@@ -2742,7 +2742,7 @@ function setCtx(t){ $('#ctx').textContent = t||''; }
 
 async function render(){
   const src = await loadLogo();
-  const logoHtml = '<img class="logo-nav-img" src="img/logo-nav.webp" alt="HD DESIGN" decoding="async">';
+  const logoHtml = '<img loading="lazy" class="logo-nav-img" src="img/logo-nav.webp" alt="HD DESIGN" decoding="async">';
   $('#logo-nav').innerHTML = logoHtml;
 
   const slug = slugOf();
@@ -2766,7 +2766,7 @@ async function render(){
   bindChap();
 
   // 首屏 logo + 手写动画
-  const lh = $('#logo-hero'); if(lh) lh.innerHTML = '<img class="logo-hero-img" src="img/logo-orig.webp" alt="HD DESIGN" decoding="async">';
+  const lh = $('#logo-hero'); if(lh) lh.innerHTML = '<img loading="lazy" class="logo-hero-img" src="img/logo-orig.webp" alt="HD DESIGN" decoding="async">';
   const stage = $('.stage');
   if(stage){ requestAnimationFrame(()=>{ stage.classList.add('hw-go'); });
     requestAnimationFrame(()=>{ fitWord(); setTimeout(fitWord,120); setTimeout(fitWord,420); });
@@ -2831,7 +2831,7 @@ function aboutHomeNew(){
     return '<div class="g"><b>' + esc(g[0]) + '</b>' + esc((g[1]||[]).join(' · ')) + '</div>';
   }).join('');
   var tools = a.skills.map(function(s){
-    return '<li><img src="img/' + s[1] + '" alt="">' + esc(s[0]) + '</li>';
+    return '<li><img loading="lazy" src="img/' + s[1] + '" alt="">' + esc(s[0]) + '</li>';
   }).join('');
   return '<section class="wrap sec about-home" id="about">'
     + '<div class="ah-head"><h2 class="unveil">ABOUT ME</h2>'
@@ -2841,7 +2841,7 @@ function aboutHomeNew(){
     + '<dl class="ah-facts rise">' + facts + '</dl>'
     + '<div class="ah-sub rise">软件技能<small>TOOLS &amp; SOFTWARE</small></div>'
     + '<ul class="ah-tools rise">' + tools + '</ul>'
-    + '</div><div class="ah-portrait rise"><figure><img src="img/' + a.portrait.src + '" alt="' + esc(a.cn) + '">'
+    + '</div><div class="ah-portrait rise"><figure><img loading="lazy" src="img/' + a.portrait.src + '" alt="' + esc(a.cn) + '">'
     + '<figcaption>' + esc(a.cn) + ' · ' + esc(a.en) + '</figcaption></figure>'
     + '<div class="ah-side">' + a.contact.map(function(r){
         return '<div class="row"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>';
@@ -2863,7 +2863,7 @@ BLK.anim = function(p,s,i){
   }
   return '<section class="blk" id="s' + i + '"><div class="wrap">' + bhead(s)
     + '<a class="ac rise" href="' + (s.url||'#') + '" target="_blank" rel="noopener">'
-    + '<img src="img/' + s.cover + '" width="' + (s.w||1600) + '" height="' + (s.h||900) + '" alt="">'
+    + '<img loading="lazy" src="img/' + s.cover + '" width="' + (s.w||1600) + '" height="' + (s.h||900) + '" alt="">'
     + '<span class="apl"><i>▶</i>' + esc(s.btn||'观看演示动画') + '</span></a>'
     + notes + '</div></section>';
 };
@@ -2950,7 +2950,7 @@ BLK.showcase = function(p,s,i){
 };
 BLK.modes = function(p,s,i){
   var cards = (s.modes||[]).map(function(m){
-    var im = m.img ? '<figure class="mi"><img src="img/' + m.img.src + '" width="' + (m.img.w||'') + '" height="' + (m.img.h||'') + '" alt="" decoding="async"></figure>' : '';
+    var im = m.img ? '<figure class="mi"><img loading="lazy" src="img/' + m.img.src + '" width="' + (m.img.w||'') + '" height="' + (m.img.h||'') + '" alt="" decoding="async"></figure>' : '';
     return '<div class="m glass rise"><h3>' + esc(m.t) + '</h3><div class="s">' + esc(m.s) + '</div>'
       + '<ol>' + (m.steps||[]).map(function(x,k){ return '<li><b>' + (k+1) + '</b><span><strong>' + esc(x.t) + '</strong> ' + esc(x.d) + '</span></li>'; }).join('') + '</ol>'
       + im + '</div>';
@@ -3065,11 +3065,11 @@ BLK.functions = function(p,s,i){
 function leaderBlock(p,s,i){
   var labs=(s.labels||[]).map(function(l){
     var side = l.side==='l' ? 'l':'r';
-    var extra = l.img ? '<figure class="lab-fig"><img src="img/'+l.img.src+'" width="'+l.img.w+'" height="'+l.img.h+'" alt="" decoding="async"></figure>' : '';
+    var extra = l.img ? '<figure class="lab-fig"><img loading="lazy" src="img/'+l.img.src+'" width="'+l.img.w+'" height="'+l.img.h+'" alt="" decoding="async"></figure>' : '';
     return '<div class="leader-lab '+side+'" data-x="'+(l.x!=null?l.x:0.5)+'" data-y="'+(l.y!=null?l.y:0.5)+'"'
       +(l.top!=null?' data-top="'+l.top+'"':'')+'><h4>'+esc(l.t)+'</h4><p>'+esc(l.d)+'</p>'+extra+'</div>';
   }).join('');
-  var st='<figure class="fig"><img src="img/'+s.img.src+'" width="'+s.img.w+'" height="'+s.img.h+'" alt="" decoding="async"></figure>';
+  var st='<figure class="fig"><img loading="lazy" src="img/'+s.img.src+'" width="'+s.img.w+'" height="'+s.img.h+'" alt="" decoding="async"></figure>';
   var cls = s.t==='anat' ? 'anat' : 'hl';
   return '<section class="blk" id="s'+i+'"><div class="wrap">'+bhead(s)
     +'<div class="leader-wrap '+cls+'"><div class="leader-stage">'+st
@@ -3135,7 +3135,7 @@ function internCard(){
     +'<div><span class="ic-tag"><i></i>'+esc(it.en||'INTERNSHIP OUTPUT')+'</span>'
     +'<h2>'+esc(it.cn||'实习产出')+'</h2>'
     +'<p>'+esc(it.lead||'')+'</p></div>'
-    +'<div class="ic-side"><img class="ic-logo" src="img/ip-logo-mark.webp" width="1600" height="918" alt="Cheerdots">'
+    +'<div class="ic-side"><img loading="lazy" class="ic-logo" src="img/ip-logo-mark.webp" width="1600" height="918" alt="Cheerdots">'
     +'<span class="ic-go">查看产出 <span>→</span></span></div></a></section>';
 }
 function internshipView(){
@@ -3262,11 +3262,11 @@ BLK.motion = function(p,s,i){
     var media;
     if(o.kind==='fade' && imgs.length>1){
       media = '<div class="mo-duo">'+imgs.map(function(im,k){
-        return '<img class="mo-f'+k+'" src="img/'+im.src+'" width="'+(im.w||'')+'" height="'+(im.h||'')+'" alt="" decoding="async">';
+        return '<img loading="lazy" class="mo-f'+k+'" src="img/'+im.src+'" width="'+(im.w||'')+'" height="'+(im.h||'')+'" alt="" decoding="async">';
       }).join('')+'</div>';
     } else {
       var im0 = imgs[0]||{};
-      media = '<img src="img/'+im0.src+'" width="'+(im0.w||'')+'" height="'+(im0.h||'')+'" alt="" decoding="async">';
+      media = '<img loading="lazy" src="img/'+im0.src+'" width="'+(im0.w||'')+'" height="'+(im0.h||'')+'" alt="" decoding="async">';
     }
     return '<figure class="mo-tile rise unveil">'
       + '<div class="mo-stage '+(o.kind||'zoom')+'">'+media+'<span class="mo-badge">LOOP</span></div>'
@@ -3337,7 +3337,7 @@ function aboutHomeNew(){
   var facts = fact('教育背景', edu) + rest.map(function(r){ return fact(r[0], r[1]); }).join('')
     + (a.contact || []).map(function(r){ return fact(r[0], r[1]); }).join('');
   var tools = a.skills.map(function(s){
-    return '<li><img src="img/' + s[1] + '" alt="">' + esc(s[0]) + '</li>';
+    return '<li><img loading="lazy" src="img/' + s[1] + '" alt="">' + esc(s[0]) + '</li>';
   }).join('');
   return '<section class="wrap sec about-home" id="about">'
     + '<div class="ah-head"><h2 class="unveil">ABOUT ME</h2>'
@@ -3347,7 +3347,7 @@ function aboutHomeNew(){
     + '<dl class="ah-facts rise">' + facts + '</dl>'
     + '<div class="ah-sub rise">软件技能<small>TOOLS &amp; SOFTWARE</small></div>'
     + '<ul class="ah-tools rise">' + tools + '</ul>'
-    + '</div><div class="ah-portrait rise"><figure><img src="img/' + a.portrait.src + '" alt="' + esc(a.cn) + '">'
+    + '</div><div class="ah-portrait rise"><figure><img loading="lazy" src="img/' + a.portrait.src + '" alt="' + esc(a.cn) + '">'
     + '<figcaption>' + esc(a.cn) + ' · ' + esc(a.en) + '</figcaption></figure>'
     + '</div></div></section>';
 }
@@ -3547,7 +3547,7 @@ BLK.detail = function(p,s,i){
     return '<li><b>'+String(k+1).padStart(2,'0')+'</b><span><strong>'+esc(x.t)+'</strong>　'+esc(x.d)+'</span></li>';
   }).join('');
   var chips=(s.chips||[]).map(function(c){ return '<span>'+esc(c)+'</span>'; }).join('');
-  var prod = s.prod ? '<img class="dh-prod" src="img/'+s.prod.src+'" alt="" style="transform-origin:'+(s.prod.ox||50)+'% '+(s.prod.oy||50)+'%">' : '';
+  var prod = s.prod ? '<img loading="lazy" class="dh-prod" src="img/'+s.prod.src+'" alt="" style="transform-origin:'+(s.prod.ox||50)+'% '+(s.prod.oy||50)+'%">' : '';
   var hero='<div class="detail-hero"><div class="wrap"><div class="dh-info">'
     +'<div class="dh-tag"><i></i>'+esc(s.tag||'PRODUCT DETAIL PAGE')+'</div>'
     +'<h2 class="dh-title">'+esc(s.title||'')+'</h2>'
@@ -3624,7 +3624,7 @@ BLK.detail = function(p,s,i){
   var chips=(s.chips||[]).map(function(c){ return '<span>'+esc(c)+'</span>'; }).join('');
   var baseFig=fig(s.heroImg);
   if(s.prod && baseFig){
-    var ov='<img class="dh-prod" src="img/'+s.prod.src+'" alt="" data-ox="'+(s.prod.ox||50)+'" data-oy="'+(s.prod.oy||50)+'">';
+    var ov='<img loading="lazy" class="dh-prod" src="img/'+s.prod.src+'" alt="" data-ox="'+(s.prod.ox||50)+'" data-oy="'+(s.prod.oy||50)+'">';
     baseFig=baseFig.replace('</figure>', ov+'</figure>');
   }
   var hero='<div class="detail-hero"><div class="wrap"><div class="dh-info">'
@@ -3720,7 +3720,7 @@ window.__v23place=placeProds;
     var chips=(s.chips||[]).map(function(c){ return '<span>'+esc(c)+'</span>'; }).join('');
     var baseFig=fig(s.heroImg);
     if(s.prod && baseFig){
-      var ov='<img class="dh-prod" src="img/'+s.prod.src+'" alt="" data-ox="'+(s.prod.ox||50)+'" data-oy="'+(s.prod.oy||50)+'" data-bbox="'+(s.prod.bbox||'')+'">';
+      var ov='<img loading="lazy" class="dh-prod" src="img/'+s.prod.src+'" alt="" data-ox="'+(s.prod.ox||50)+'" data-oy="'+(s.prod.oy||50)+'" data-bbox="'+(s.prod.bbox||'')+'">';
       baseFig=baseFig.replace('</figure>', ov+'</figure>');
     }
     var hero='<div class="detail-hero"><div class="wrap"><div class="dh-info">'
@@ -3786,7 +3786,7 @@ window.__v23place=placeProds;
       +'<a href="mailto:'+esc(c['邮箱'])+'">邮箱　'+esc(c['邮箱'])+'</a>'
       +'<span>微信　'+esc(c['微信'])+'</span></div></div>';
     return '<section class="wrap contact contact24">'
-      +'<div class="ct-photo rise"><figure><img src="img/'+pt.src+'" alt="黄淋秋" width="'+(pt.w||816)+'" height="'+(pt.h||1021)+'"></figure>'
+      +'<div class="ct-photo rise"><figure><img loading="lazy" src="img/'+pt.src+'" alt="黄淋秋" width="'+(pt.w||816)+'" height="'+(pt.h||1021)+'"></figure>'
       +'</div>'
       +'<div class="ct-main">'+name+body+'</div></section>'+footer();
   };
@@ -3867,7 +3867,7 @@ internshipView = function(){
   function item(o,tagCls,tag,t,extra){
     return '<div class="ip-item'+(extra?' '+extra:'')+'">'
       +'<figure class="ip-fig">'+(tag?'<span class="ip-tag '+tagCls+'">'+es2(tag)+'</span>':'')
-      +'<img src="img/'+o.src+'" width="'+o.w+'" height="'+o.h+'" alt="" loading="lazy" decoding="async"></figure>'
+      +'<img loading="lazy" src="img/'+o.src+'" width="'+o.w+'" height="'+o.h+'" alt="" loading="lazy" decoding="async"></figure>'
       +(t?'<div class="ip-cap"><b>'+es2(t)+'</b></div>':'')+'</div>';
   }
   function sec(en,cn,inner){ return '<section class="ip-sec">'+bhead({en:en,cn:cn},true)+inner+'</section>'; }

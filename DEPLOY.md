@@ -1,5 +1,12 @@
 # 作品集网站部署说明
 
+## 已上线地址（2026-12-02）
+
+- 访问地址：<https://kanagiyan.github.io/portfolio/>
+- 代码仓库：<https://github.com/Kanagiyan/portfolio>（公开仓库，main 分支，GitHub Pages 托管）
+- 上线内容：本部署包全部 119 个文件（index.html、data6.js、logo.js、img/ 107 个、fonts/ 5 个、videos/ 2 个），合计 29.76 MB。
+- 更新方式：替换仓库内对应文件并提交到 main 分支，Pages 自动重新构建（约 30–60 秒）。
+
 ## 一、部署包内容
 
 | 路径 | 内容 | 大小 |
